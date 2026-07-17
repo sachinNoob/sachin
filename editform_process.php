@@ -12,7 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
     if ($conn->query($sql) === TRUE) {
-        header("location: listproject.php");
+        header("location: admin.php");
     } else {
         echo "Error: " . $sql . "<br>" . $conn->error;
     }

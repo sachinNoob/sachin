@@ -88,7 +88,6 @@ require_once "db_conn.php";
     $result = $conn->query($sql);
 
     if ($result->num_rows > 0) {
-        // output data of each row
         $row = $result->fetch_assoc();
 
 
