@@ -101,7 +101,7 @@ require_once "projectinfo.php";
                         </div>
                         <div class="btn">
                             <div>
-                                <button>Edit</button>
+                                <button onclick="window.location.href='editform.php?post_id=<?php echo $row['id']; ?>'">Edit</button>
                             </div>
                             <div>
                                 <button onclick="window.location.href='delete_project_process.php?post_id=<?php echo $row['id']; ?>'">Delete</button>

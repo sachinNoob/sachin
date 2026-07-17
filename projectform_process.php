@@ -8,12 +8,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-    $sql = "INSERT INTO project (project_name,project_link,Github_link,description)VALUES ('$project_name','$project_link','$github_link','description')";
+    $sql = "INSERT INTO project (project_name,project_link,Github_link,description)VALUES ('$project_name','$project_link','$github_link','$description')";
 
 
 
     if ($conn->query($sql) === TRUE) {
-        echo "New record created successfully";
+        header("location: listproject.php");
     } else {
         echo "Error: " . $sql . "<br>" . $conn->error;
     }

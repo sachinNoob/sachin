@@ -9,7 +9,7 @@ if (isset($_GET['post_id'])) {
     $sql = "DELETE FROM project WHERE id=$post_id";
 
     if ($conn->query($sql) === TRUE) {
-        echo "Record deleted successfully";
+        header("location: listproject.php");
     } else {
         echo "Error deleting record: " . $conn->error;
     }
