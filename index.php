@@ -37,8 +37,6 @@ require_once "projectinfo.php";
             padding: 20px 10%;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
         }
 
         .logo {
@@ -63,19 +61,6 @@ require_once "projectinfo.php";
             color: #38bdf8;
         }
 
-        /* Login Button */
-        .login-btn {
-            padding: 10px 22px;
-            border: 2px solid #38bdf8;
-            border-radius: 8px;
-            color: #38bdf8;
-            font-weight: 600;
-        }
-
-        .login-btn:hover {
-            background: #38bdf8;
-            color: white;
-        }
 
         section {
             min-height: 100vh;
@@ -107,6 +92,7 @@ require_once "projectinfo.php";
             line-height: 1.8;
         }
 
+       
         .btns {
             display: inline-block;
             padding: 14px 30px;
@@ -124,8 +110,10 @@ require_once "projectinfo.php";
 
         .hero img {
             width: 350px;
+            height: 330px;
             border-radius: 50%;
-            border: 6px solid #38bdf8;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
         }
 
         h2 {
@@ -237,7 +225,7 @@ require_once "projectinfo.php";
             margin-bottom: 18px;
         }
 
-        
+
 
         .contact {
             text-align: center;
@@ -258,24 +246,6 @@ require_once "projectinfo.php";
             padding: 30px;
             background: #020617;
         }
-
-        @media(max-width:768px) {
-
-            .hero {
-                text-align: center;
-                justify-content: center;
-            }
-
-            .hero img {
-                margin-top: 40px;
-                width: 250px;
-            }
-
-            .hero h1 {
-                font-size: 40px;
-            }
-
-        }
     </style>
 
 </head>
@@ -292,7 +262,6 @@ require_once "projectinfo.php";
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
-            <a href="login.html" class="login-btn">Login</a>
         </nav>
     </header>
 
