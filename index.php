@@ -22,10 +22,14 @@ require_once "projectinfo.php";
             font-family: 'Poppins', sans-serif;
         }
 
+        html,body{
+            scroll-behavior: smooth;
+
+        }
+
         body {
             background: #0f172a;
             color: white;
-            scroll-behavior: smooth;
         }
 
         header {

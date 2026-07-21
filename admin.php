@@ -459,36 +459,6 @@ require_once "projectinfo.php";
         </div>
     </div>
 
-    <!-- Registration Modal Box -->
-    <div class="modal" id="registerModal">
-        <div class="modal-content">
-            <span class="close" onclick="closeRegister()">&times;</span>
-            <h2>Registration</h2>
-            <form action="register_process.php" method="post">
-                <div>
-                    <label>Name</label>
-                    <input type="text" name="name" placeholder="Name">
-                </div>
-                <div>
-                    <label>Surname</label>
-                    <input type="text" name="surname" placeholder="Surname">
-                </div>
-                <div>
-                    <label>Email</label>
-                    <input type="email" name="email" placeholder="Email">
-                </div>
-                <div>
-                    <label>Contact</label>
-                    <input type="text" name="contact" placeholder="Contact Number">
-                </div>
-                <div>
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="Password">
-                </div>
-                <button type="submit">Register</button>
-            </form>
-        </div>
-    </div>
 
     <!-- Edit Modal Box Layer -->
     <div class="modal" id="editModal">
