@@ -2,14 +2,25 @@
 require_once "db_conn.php";
 require_once "projectinfo.php";
 ?>
+<?php
+session_start();
+
+if (!isset($_SESSION["admin"])) {
+
+    header("Location: login.php");
+    exit();
+
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Page</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+       
 
         * {
             margin: 0;
@@ -54,7 +65,8 @@ require_once "projectinfo.php";
             gap: 16px;
         }
 
-        .login-btn, .register-btn {
+        .login-btn,
+        .register-btn {
             padding: 10px 22px;
             font-size: 14px;
             font-weight: 600;
@@ -76,7 +88,10 @@ require_once "projectinfo.php";
             background: rgba(59, 130, 246, 0.1);
         }
 
-        .login-btn:active, .register-btn:active, .btn button:active, form button:active {
+        .login-btn:active,
+        .register-btn:active,
+        .btn button:active,
+        form button:active {
             transform: scale(0.96);
         }
 
@@ -108,7 +123,8 @@ require_once "projectinfo.php";
             width: 420px;
         }
 
-        form, .lists {
+        form,
+        .lists {
             background: #111827;
             border: 1px solid rgba(255, 255, 255, 0.05);
             padding: 32px;
@@ -116,8 +132,13 @@ require_once "projectinfo.php";
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
         }
 
-        form { width: 100%; }
-        .lists { width: 550px; }
+        form {
+            width: 100%;
+        }
+
+        .lists {
+            width: 550px;
+        }
 
         h2 {
             font-size: 24px;
@@ -127,7 +148,9 @@ require_once "projectinfo.php";
             text-align: center;
         }
 
-        div { margin-bottom: 16px; }
+        div {
+            margin-bottom: 16px;
+        }
 
         label {
             display: block;
@@ -173,8 +196,13 @@ require_once "projectinfo.php";
             transform: translateY(-1px);
         }
 
-        ul { list-style: none; }
-        .listsprojects { margin-bottom: 16px; }
+        ul {
+            list-style: none;
+        }
+
+        .listsprojects {
+            margin-bottom: 16px;
+        }
 
         .projectlist {
             display: flex;
@@ -199,7 +227,10 @@ require_once "projectinfo.php";
             color: #f8fafc;
         }
 
-        .btn { display: flex; gap: 10px; }
+        .btn {
+            display: flex;
+            gap: 10px;
+        }
 
         .btn button {
             width: 85px;
@@ -231,163 +262,104 @@ require_once "projectinfo.php";
             color: #fff;
         }
 
-        /* ==========================================================================
-           UPGRADED MODERN POPUP SYSTEM STYLING
-           ========================================================================== */
-        .modal {
-            display: none;
-            position: fixed;
-            left: 0;
-            top: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(3, 7, 18, 0);
-            backdrop-filter: blur(0px);
-            -webkit-backdrop-filter: blur(0px);
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: background-color 0.35s ease, backdrop-filter 0.35s ease;
-        }
-
-        /* Smooth glass blur background activation */
-        .modal.active {
-            background: rgba(4, 7, 16, 0.7);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
-        /* Clean panel surface layout controls */
-        .modal-content {
-            width: 440px;
-            max-width: 92%;
-            background: #0f172a;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 36px;
-            position: relative;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-            transform: scale(0.94) translateY(-20px);
-            opacity: 0;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-        }
-
-        .modal.active .modal-content {
-            transform: scale(1) translateY(0);
-            opacity: 1;
-        }
-
-        /* Distinct Popup Form Headers */
-        .modal-content h2 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 28px;
-            text-align: left;
-            position: relative;
-        }
-
-        .modal-content h2::after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 36px;
-            height: 3px;
-            background: #3b82f6;
-            border-radius: 2px;
-        }
-
-        /* Clean scope structures inside inner forms */
-        .modal-content form {
-            width: 100%;
-            background: transparent;
-            padding: 0;
-            border: none;
-            box-shadow: none;
-        }
-
-        .modal-content div {
+        .form-group {
             margin-bottom: 18px;
         }
 
-        .modal-content label {
+        .form-group label {
             display: block;
             margin-bottom: 8px;
-            font-size: 13px;
             font-weight: 600;
-            color: #94a3b8;
-            letter-spacing: 0.3px;
+            color: #333;
         }
 
-        /* Premium input styling inside popups */
-        .modal-content input {
+        .form-group input,
+        .form-group textarea {
             width: 100%;
-            padding: 12px 16px;
-            background: #1e293b;
-            border: 1px solid #334155;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
             border-radius: 10px;
-            color: #ffffff;
-            font-size: 15px;
-            transition: all 0.2s ease;
-        }
-
-        .modal-content input:focus {
             outline: none;
-            border-color: #3b82f6;
-            background: #1e293b;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
-        }
-
-        /* Submission modifications inside custom popups */
-        .modal-content button[type="submit"] {
-            width: 100%;
-            padding: 13px;
-            margin-top: 10px;
-            background: #3b82f6;
-            border-radius: 10px;
             font-size: 15px;
+            transition: .3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 8px rgba(79, 70, 229, .2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #4f46e5;
+            color: #fff;
+            font-size: 16px;
             font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .modal-content button[type="submit"]:hover {
-            background: #2563eb;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        }
-
-        /* Clean exit system mark formatting */
-        .close {
-            position: absolute;
-            top: 24px;
-            right: 24px;
-            font-size: 22px;
-            line-height: 1;
             cursor: pointer;
-            color: #64748b;
-            transition: all 0.2s ease;
-            width: 28px;
-            height: 28px;
-            display: flex;
+            transition: .3s;
+        }
+
+        .save-btn:hover {
+            background: #3730a3;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
             justify-content: center;
             align-items: center;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.03);
+            z-index: 9999;
         }
 
-        .close:hover {
-            color: #ef4444;
-            background: rgba(239, 68, 68, 0.1);
+        .modal-content {
+            width: 500px;
+            max-width: 90%;
+            background: rgba(11, 15, 25, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+            animation: popup .25s ease;
+        }
+
+        @keyframes popup {
+            from {
+                opacity: 0;
+                transform: scale(.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 18px;
+            top: 12px;
+            font-size: 28px;
+            cursor: pointer;
         }
     </style>
 </head>
+
 <body>
 
     <header>
         <div class="logo">Admin Page</div>
         <nav>
-            <a class="login-btn" onclick="openLogin()">Login</a>
-            <a class="register-btn" onclick="openRegister()">Registration</a>
+            <a class="login-btn" href="logout_process.php">LOG OUT</a>
         </nav>
     </header>
 
@@ -423,39 +395,23 @@ require_once "projectinfo.php";
                 <?php
                 $result = fetchproject();
                 while ($row = $result->fetch_assoc()) {
-                ?>
+                    ?>
                     <li class="listsprojects">
                         <div class="projectlist">
                             <p><?php echo htmlspecialchars($row["project_name"]); ?></p>
                             <div class="btn">
-                                <button onclick="openEdit(<?php echo $row['id']; ?>)">Edit</button>
-                                <button onclick="if(confirm('Delete project?')) window.location.href='delete_project_process.php?post_id=<?php echo $row['id']; ?>'">Delete</button>
+                                <button class="editBtn" onclick="openEdit(<?php echo $row['id']; ?>)">
+                                    Edit
+                                </button>
+                                <button
+                                    onclick="if(confirm('Delete project?')) window.location.href='delete_project_process.php?post_id=<?php echo $row['id']; ?>'">Delete</button>
                             </div>
                         </div>
                     </li>
-                <?php
+                    <?php
                 }
                 ?>
             </ul>
-        </div>
-    </div>
-
-    <!-- Login Modal Box -->
-    <div class="modal" id="loginModal">
-        <div class="modal-content">
-            <span class="close" onclick="closeLogin()">&times;</span>
-            <h2>Login</h2>
-            <form action="login_process.php" method="post">
-                <div>
-                    <label>Username</label>
-                    <input type="text" name="username" placeholder="Username">
-                </div>
-                <div>
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="Password">
-                </div>
-                <button type="submit">Login</button>
-            </form>
         </div>
     </div>
 
@@ -463,80 +419,85 @@ require_once "projectinfo.php";
     <!-- Edit Modal Box Layer -->
     <div class="modal" id="editModal">
         <div class="modal-content">
+
             <span class="close" onclick="closeEdit()">&times;</span>
-            <h2>Edit Form</h2>
-            <form action="editform_process.php" method="post">
+
+            <h2>Edit Project</h2>
+
+            <form id="editForm" action="editform_process.php" method="post">
+
                 <input type="hidden" name="post_id" id="edit_post_id">
-                <div>
-                    <label>Project Name:</label>
-                    <input type="text" name="project_name" id="edit_project_name" placeholder="Project Name" required>
+
+                <div class="form-group">
+                    <label for="edit_project_name">Project Name</label>
+                    <input type="text" name="project_name" id="edit_project_name" placeholder="Enter project name"
+                        required>
                 </div>
-                <div>
-                    <label>Project Link:</label>
-                    <input type="text" name="project_link" id="edit_project_link" placeholder="Project Link">
+
+                <div class="form-group">
+                    <label for="edit_project_link">Project Link</label>
+                    <input type="url" name="project_link" id="edit_project_link" placeholder="https://example.com">
                 </div>
-                <div>
-                    <label>GitHub Link:</label>
-                    <input type="text" name="github_link" id="edit_github_link" placeholder="GitHub Link">
+
+                <div class="form-group">
+                    <label for="edit_github_link">GitHub Link</label>
+                    <input type="url" name="github_link" id="edit_github_link"
+                        placeholder="https://github.com/username/repository">
                 </div>
-                <div>
-                    <label>Description:</label>
-                    <input type="text" name="description" id="edit_description" placeholder="Description">
+
+                <div class="form-group">
+                    <label for="edit_description">Description</label>
+                    <textarea name="description" id="edit_description" rows="4"
+                        placeholder="Write a short description..."></textarea>
                 </div>
-                <button type="submit">Save Changes</button>
+
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
             </form>
+
         </div>
     </div>
 
     <script>
-        function showModal(modalId) {
-            const modal = document.getElementById(modalId);
-            modal.style.display = "flex";
-            setTimeout(() => {
-                modal.classList.add("active");
-            }, 10);
-        }
-
-        function hideModal(modalId) {
-            const modal = document.getElementById(modalId);
-            modal.classList.remove("active");
-            setTimeout(() => {
-                modal.style.display = "none";
-            }, 350);
-        }
-
-        function openLogin() { showModal("loginModal"); }
-        function closeLogin() { hideModal("loginModal"); }
-
-        function openRegister() { showModal("registerModal"); }
-        function closeRegister() { hideModal("registerModal"); }
-
         function openEdit(id) {
-            fetch(`get_project.php?id=${id}`)
+
+            // Show popup
+            document.getElementById("editModal").style.display = "flex";
+
+            // Load project data
+            fetch("get_project.php?id=" + id)
                 .then(response => response.json())
                 .then(data => {
-                    if(data.error) {
-                        alert(data.error);
-                        return;
-                    }
-                    document.getElementById('edit_post_id').value = data.id;
-                    document.getElementById('edit_project_name').value = data.project_name;
-                    document.getElementById('edit_project_link').value = data.project_link;
-                    document.getElementById('edit_github_link').value = data.Github_link || data.github_link;
-                    document.getElementById('edit_description').value = data.description;
-                    
-                    showModal("editModal");
-                })
-                .catch(err => console.error("Error loading project data:", err));
+
+                    document.getElementById("edit_post_id").value = data.id;
+                    document.getElementById("edit_project_name").value = data.project_name;
+                    document.getElementById("edit_project_link").value = data.project_link;
+                    document.getElementById("edit_github_link").value = data.github_link;
+                    document.getElementById("edit_description").value = data.description;
+
+                });
         }
 
-        function closeEdit() { hideModal("editModal"); }
+        function closeEdit() {
 
-        window.onclick = function (event) {
-            if (event.target.classList.contains('modal')) {
-                hideModal(event.target.id);
+            document.getElementById("editModal").style.display = "none";
+
+        }
+
+        window.onclick = function (e) {
+
+            const modal = document.getElementById("editModal");
+
+            if (e.target === modal) {
+
+                closeEdit();
+
             }
-        }
+
+        };
     </script>
 </body>
+
 </html>
